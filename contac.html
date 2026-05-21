@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดต่อเรา - Aura Brew Specialty Roasters</title>
+    <meta name="description" content="ติดต่อสอบถามข้อมูล เดินทางมาเยือนเรา หรือส่งข้อความติดต่อจัดเลี้ยง/สัมมนาที่ Aura Brew Specialty Roasters">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet.js for Interactive Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <style>
+        /* Custom Leaflet Map styling to match our dark premium theme */
+        #map {
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+        .leaflet-bar {
+            border: 1px solid var(--border-color) !important;
+        }
+        .leaflet-bar a {
+            background-color: var(--dark-bg) !important;
+            color: var(--light-text) !important;
+            border-bottom: 1px solid var(--border-color) !important;
+        }
+        .leaflet-bar a:hover {
+            background-color: var(--primary) !important;
+            color: var(--dark-bg) !important;
+        }
+        .leaflet-popup-content-wrapper {
+            background: var(--dark-bg) !important;
+            color: var(--light-text) !important;
+            border: 1px solid var(--primary) !important;
+            border-radius: 12px !important;
+            font-family: var(--font-body);
+        }
+        .leaflet-popup-tip {
+            background: var(--primary) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header id="main-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                <span class="logo-text">AURA BREW</span>
+            </a>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="nav-link">หน้าแรก</a></li>
+                <li><a href="about.html" class="nav-link">เกี่ยวกับเรา</a></li>
+                <li><a href="contac.html" class="nav-link active">ติดต่อเรา</a></li>
+                <li><a href="contac.html" class="btn nav-btn">จองโต๊ะ / ติดต่อ</a></li>
+            </ul>
+            
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header (Hero Style) -->
+    <section class="hero" style="background-image: url('assets/hero_cafe.png'); min-height: 50vh; padding-top: 150px; padding-bottom: 50px;">
+        <div class="hero-content" style="max-width: 900px;">
+            <span class="hero-tag">Connect With Us</span>
+            <h1 style="font-size: 3.5rem;">ช่องทางการติดต่อ<span>และเดินทางมาหาเรา</span></h1>
+            <p>สอบถามโปรโมชัน สำรองที่นั่งประชุม หรือปรึกษาเรื่องบริการจัดเลี้ยงนอกสถานที่ เรายินดีให้บริการทุกท่านด้วยความอบอุ่น</p>
+        </div>
+    </section>
+
+    <!-- Contact Details & Form Section -->
+    <section class="section">
+        <div class="section-container">
+            <div class="contact-grid">
+                <!-- Left: Contact Information cards -->
+                <div class="contact-info">
+                    <span class="section-tag">Direct Info</span>
+                    <h2 class="section-title" style="font-size: 2.5rem; text-align: left; margin-bottom: 10px;">มาร่วมคุยกับเรา</h2>
+                    <p style="color: var(--muted-text); margin-bottom: 20px;">มีข้อสงสัย ข้อเสนอแนะ หรือต้องการความช่วยเหลือเรื่องออเดอร์ สามารถคุยกับทีมงานของเราได้โดยตรงผ่านช่องทางเหล่านี้</p>
+                    
+                    <!-- Contact Item 1: Location -->
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="contact-detail">
+                            <h4>พิกัดโรงคั่วและหน้าร้าน</h4>
+                            <p>123/4 ถนนสุขุมวิท 21 (อโศก), แขวงคลองเตยเหนือ, เขตวัฒนา, กรุงเทพฯ 10110</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Item 2: Telephone/Email -->
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div class="contact-detail">
+                            <h4>เบอร์โทรศัพท์ & อีเมล</h4>
+                            <p style="margin-bottom: 4px;">โทร: 02-123-4567</p>
+                            <p>อีเมล: hello@aurabrew.coffee</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Item 3: Working hours -->
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div class="contact-detail">
+                            <h4>เวลาให้บริการ</h4>
+                            <p style="margin-bottom: 4px;">วันธรรมดา: 07:00 - 18:00 น.</p>
+                            <p>วันเสาร์ - อาทิตย์: 08:00 - 19:00 น.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media Links -->
+                    <div style="margin-top: 10px;">
+                        <h4 style="margin-bottom: 16px; font-family: var(--font-heading);">ติดตามช่องทางโซเชียล</h4>
+                        <div class="social-links">
+                            <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="social-btn"><i class="fa-brands fa-line"></i></a>
+                            <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: High-end Interactive Inquiry Form -->
+                <div class="contact-form-wrapper">
+                    <h3 class="form-title">ส่งข้อความหาบาริสต้า</h3>
+                    <p class="form-subtitle">เราจะรีบตอบกลับคุณภายใน 24 ชั่วโมงทำการ</p>
+                    
+                    <form id="inquiry-form" onsubmit="handleFormSubmit(event)">
+                        <!-- Field 1: Name -->
+                        <div class="form-group">
+                            <label class="form-label">ชื่อ - นามสกุล</label>
+                            <input type="text" class="form-control" placeholder="ระบุชื่อจริงและนามสกุลของคุณ" required>
+                        </div>
+                        
+                        <!-- Field 2: Email -->
+                        <div class="form-group">
+                            <label class="form-label">อีเมลติดต่อ</label>
+                            <input type="email" class="form-control" placeholder="ระบุอีเมลสำหรับรับข้อความตอบกลับ" required>
+                        </div>
+                        
+                        <!-- Field 3: Subject -->
+                        <div class="form-group">
+                            <label class="form-label">เรื่องที่ต้องการติดต่อ</label>
+                            <select class="form-control" required style="appearance: none; -webkit-appearance: none;">
+                                <option value="" disabled selected>เลือกเรื่องที่ติดต่อ...</option>
+                                <option value="general">สอบถามข้อมูลทั่วไป / จองโต๊ะ</option>
+                                <option value="beans">สั่งซื้อเมล็ดกาแฟล็อตพิเศษ</option>
+                                <option value="catering">บริการจัดเลี้ยงนอกสถานที่ / คอฟฟี่เบรค</option>
+                                <option value="feedback">ติชมบริการ / ข้อเสนอแนะ</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down" style="position: absolute; right: 20px; top: 22px; color: var(--primary); pointer-events: none;"></i>
+                        </div>
+                        
+                        <!-- Field 4: Message -->
+                        <div class="form-group" style="margin-bottom: 30px;">
+                            <label class="form-label">ข้อความ</label>
+                            <textarea class="form-control" placeholder="เขียนรายละเอียดที่ต้องการแจ้งให้เราทราบได้เลย..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; border: none;">ส่งข้อความหาเรา <i class="fa-solid fa-paper-plane" style="margin-left: 8px;"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section with Interactive Leaflet.js Map -->
+    <section class="section" style="padding-top: 20px; padding-bottom: 20px;">
+        <div class="section-container">
+            <div class="section-header" style="margin-bottom: 40px;">
+                <span class="section-tag">Interactive Map</span>
+                <h2 class="section-title">ตำแหน่งร้านและแผนที่เดินทาง</h2>
+                <p class="section-subtitle">ร้าน Aura Brew ตั้งอยู่ใจกลางย่านอโศก เดินทางสะดวกด้วย BTS อโศก หรือ MRT สุขุมวิท เพียงเดินต่อ 5 นาที</p>
+            </div>
+            
+            <div class="map-container">
+                <!-- Leaflet map container div -->
+                <div id="map">
+                    <!-- Leaflet JS will load the map in this div -->
+                    <noscript>
+                        <div class="map-placeholder">
+                            <div class="map-pin"><i class="fa-solid fa-location-dot"></i></div>
+                            <h3 class="map-title">AURA BREW ROASTERS</h3>
+                            <p class="map-address">123/4 ถนนสุขุมวิท 21 (อโศก), กรุงเทพฯ</p>
+                            <a href="https://maps.google.com" target="_blank" class="btn btn-primary">นำทางผ่าน Google Maps</a>
+                        </div>
+                    </noscript>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="section" id="faqs" style="background: rgba(12, 12, 12, 0.4); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">FAQs</span>
+                <h2 class="section-title">คำถามที่พบบ่อย</h2>
+                <p class="section-subtitle">รวบรวมคำถามและคำอธิบายเรื่องต่างๆ เพื่ออำนวยความสะดวกให้แก่ผู้มีอุปการคุณ</p>
+            </div>
+            
+            <div class="faq-accordion">
+                <!-- FAQ 1 -->
+                <details class="faq-item" open>
+                    <summary class="faq-question">มีที่จอดรถให้บริการบริเวณร้านหรือไม่?</summary>
+                    <div class="faq-answer">
+                        <p>มีที่จอดรถให้บริการฟรีสำหรับลูกค้าของร้านบริเวณด้านหลังอาคาร โดยสามารถจอดได้สูงสุด 15 คัน รวมถึงมีพนักงานคอยดูแลความปลอดภัยตลอดเวลาทำการครับ</p>
+                    </div>
+                </details>
+                
+                <!-- FAQ 2 -->
+                <details class="faq-item">
+                    <summary class="faq-question">ทางร้านยินดีต้อนรับสัตว์เลี้ยงหรือไม่? (Pet-Friendly?)</summary>
+                    <div class="faq-answer">
+                        <p>ยินดีต้อนรับอย่างยิ่งครับ! ทางร้านเราดีไซน์แบบ Pet-Friendly สามารถพาน้องหมา น้องแมว หรือน้องๆ สัตว์เลี้ยงเข้ามาพักผ่อนในโซน Outdoor ร่มรื่น และโซนกึ่งอินดอร์ที่จัดไว้ได้อย่างเป็นอิสระ โดยเรามีชามน้ำสะอาดและสแน็คสำหรับสัตว์เลี้ยงบริการฟรีที่เคาน์เตอร์ด้วยครับ</p>
+                    </div>
+                </details>
+                
+                <!-- FAQ 3 -->
+                <details class="faq-item">
+                    <summary class="faq-question">สามารถสั่งซื้อเมล็ดกาแฟคั่วกลับบ้านและให้บดสำหรับอุปกรณ์เฉพาะทางได้หรือไม่?</summary>
+                    <div class="faq-answer">
+                        <p>ได้แน่นอนครับ! ทางร้านจำหน่ายเมล็ดกาแฟซิกเนเจอร์เบลนด์และ Single Origin คั่วสดใหม่จากหน้าเตาแบบถุง (ขนาด 100g, 200g, 500g) โดยสามารถแจ้งให้บาริสต้าของเราบริการบดเมล็ดกาแฟให้เหมาะสมกับอุปกรณ์ของท่านฟรี (เช่น บดหยาบสำหรับ French Press หรือบดละเอียดสำหรับ Espresso) พร้อมให้คำแนะนำเรื่องอัตราส่วนและอุณหภูมิน้ำในการชงอย่างดีที่สุดครับ</p>
+                    </div>
+                </details>
+                
+                <!-- FAQ 4 -->
+                <details class="faq-item">
+                    <summary class="faq-question">ทางร้านรับจัดงานอีเวนต์ สัมมนา หรือจำหน่ายเบรคกล่องพรีเมียมหรือไม่?</summary>
+                    <div class="faq-answer">
+                        <p>เรารับจัดงานนอกสถานที่ทั้งหมดครับ! ทั้งการสั่งทำกล่องอาหารว่างพรีเมียม (Coffee & Craft Pastry Box), การจัดบาร์กาแฟดริปนอกสถานที่ (Drip Bar Mobile Unit), หรือการเช่าสถานที่ร้านในยามเย็นเพื่อจัดงานเปิดตัวสินค้า ถ่ายแบบ เช่าประชุมสัมมนา ท่านสามารถติดต่อส่งเรื่องผ่านแบบฟอร์มด้านบนหรือแจ้งความประสงค์ทางอีเมล hello@aurabrew.coffee ได้เลยครับ</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                    <span class="logo-text">AURA BREW</span>
+                </a>
+                <p>ร้านกาแฟคราฟต์พรีเมียมและโรงคั่วระดับไมโครร็อตที่มุ่งส่งต่อคุณค่าของเมล็ดกาแฟแท้จากเกษตรกรไทยถึงมือคุณ</p>
+                <div class="social-links">
+                    <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-line"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="footer-heading">ลิงก์ด่วน</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">หน้าแรก</a></li>
+                    <li><a href="about.html">เกี่ยวกับเรา</a></li>
+                    <li><a href="contac.html">ติดต่อเรา</a></li>
+                    <li><a href="contac.html#faqs">คำถามที่พบบ่อย (FAQs)</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="footer-heading">เวลาทำการ</h3>
+                <div class="footer-hours">
+                    <span>วันจันทร์ - ศุกร์: <strong>07:00 - 18:00 น.</strong></span>
+                    <span>วันเสาร์ - อาทิตย์: <strong>08:00 - 19:00 น.</strong></span>
+                    <span style="color: var(--primary); font-weight: 500;">* ยินดีต้อนรับผู้รักสัตว์เลี้ยง (Pet-Friendly)</span>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="footer-heading">จดหมายข่าว</h3>
+                <p style="color: var(--muted-text); font-size: 0.9rem; margin-bottom: 16px;">รับข้อมูลโปรโมชันพิเศษ เมล็ดกาแฟเข้าใหม่ และสูตรกาแฟพิเศษส่งตรงถึงคุณ</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('ขอบคุณสำหรับการติดตามข้อมูลข่าวสารจากเรา!'); this.reset();">
+                    <input type="email" placeholder="อีเมลของคุณ..." class="newsletter-input" required>
+                    <button type="submit" class="newsletter-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aura Brew Specialty Roasters. All rights reserved.</p>
+            <p>ออกแบบอย่างประณีตเพื่อสุนทรียรสแห่งกาแฟ</p>
+        </div>
+    </footer>
+
+    <!-- Leaflet.js Library from CDN -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        // Navigation Bar interactions & Burger menu
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+        const header = document.getElementById('main-header');
+
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.style.padding = '12px 24px';
+                header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.4)';
+            } else {
+                header.style.padding = '20px 24px';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Interactive Form Submission Mock Alert
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const name = form.querySelector('input[type="text"]').value;
+            alert(`ขอบคุณคุณ ${name} ที่ส่งข้อความหาเรา!\nทางทีมงานบาริสต้าของ Aura Brew ได้รับข้อความเรียบร้อยแล้ว และเราจะตอบกลับผ่านอีเมลของคุณโดยเร็วที่สุดครับ 😊`);
+            form.reset();
+        }
+
+        // Initialize Premium Dark Interactive Leaflet Map
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                // Pin coordinates pointing to Asoke Intersection, Bangkok (Approx: 13.738, 100.560)
+                const lat = 13.7378;
+                const lng = 100.5604;
+                
+                // Initialize map
+                const map = L.map('map', {
+                    scrollWheelZoom: false // Prevent accidental scrolling zoom
+                }).setView([lat, lng], 16);
+                
+                // Load Premium Dark map tiles from CartoDB Basemaps to match the dark aesthetic
+                L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                    subdomains: 'abcd',
+                    maxZoom: 20
+                }).addTo(map);
+
+                // Create custom marker with gold/bronze style or standard marker with elegant popup
+                const marker = L.marker([lat, lng]).addTo(map);
+                
+                // Add elegant text inside the popup
+                marker.bindPopup(`
+                    <div style="text-align: center; padding: 6px;">
+                        <h4 style="margin: 0 0 4px; font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.15rem;">AURA BREW ROASTERS</h4>
+                        <p style="margin: 0; font-size: 0.85rem; color: #ccc;">สุนทรียภาพแห่งกาแฟคราฟต์ ย่านอโศก</p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=\${lat},\${lng}" target="_blank" style="display:inline-block; margin-top:8px; font-size:0.75rem; color:#fff; text-decoration:underline; font-weight:bold;">นำทางผ่าน Google Maps</a>
+                    </div>
+                `).openPopup();
+            } catch (error) {
+                console.error("Leaflet map initialization failed: ", error);
+            }
+        });
+    </script>
+</body>
+</html>
